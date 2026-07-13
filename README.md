@@ -12,8 +12,6 @@ The repository focuses on CNOT-oriented synthesis for small-scale Boolean functi
 
 ## Project Structure
 
-- `cnot_aim/`: CNOT-oriented synthesis and optimization experiments.
-- `t_aim/`: T gate target optimization and T-count evaluation experiments.
 - `esop_xag/`: ESOP/XAG result analysis.
 - `parallel/`: parallel generation and experimental data processing scripts.
 - `q_lib/`: qiskit based quantum circuit tools and utilities for Boolean function circuits.

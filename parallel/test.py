@@ -5,7 +5,6 @@ import q_lib
 from q_lib.package.functional import *
 
 
-###  新函数
 from qiskit import QuantumCircuit
 from qiskit.circuit.library import XGate, CXGate
 
@@ -19,13 +18,11 @@ def optimize_cnot_x_by_qubit(circuit: QuantumCircuit) -> QuantumCircuit:
     for q in range(circuit.num_qubits):
         ops_on_q = [(i, inst) for i, inst in enumerate(instructions) if circuit.qubits[q] in inst.qubits]
         
-        # 遍历这个 qubit 上的操作序列
         for i in range(len(ops_on_q) - 2):
             idx1, inst1 = ops_on_q[i]
             idx2, inst2 = ops_on_q[i + 1]
             idx3, inst3 = ops_on_q[i + 2]
 
-            # 必须是 X - CX - X 且 q 是 target（即在 CX 中排第二个）
             if (isinstance(inst1.operation, XGate) and
                 isinstance(inst2.operation, CXGate) and
                 isinstance(inst3.operation, XGate) and
@@ -34,9 +31,9 @@ def optimize_cnot_x_by_qubit(circuit: QuantumCircuit) -> QuantumCircuit:
                 inst3.qubits[0] == circuit.qubits[q]):
                 
                 to_remove.update({idx1, idx3})
-                break  # 只消除一对 X，避免多次跳跃匹配造成偏移
+                break
 
-    # 构建新电路
+
     new_circuit = QuantumCircuit(circuit.num_qubits)
     for i, inst in enumerate(instructions):
         if i not in to_remove:
@@ -51,14 +48,6 @@ def optimize_until_fixed(circuit: QuantumCircuit) -> QuantumCircuit:
         prev = current
         current = optimize_cnot_x_by_qubit(current)
     return current
-
-
-
-
-
-
-
-
 
 
 def bitcount(n):
@@ -84,7 +73,7 @@ def find_valid_k_sets_dfs(nums, k):
             ai = nums[i]
             bi = ai ^ a1
             if used_mask & bi:
-                continue  # bit 位冲突，剪枝
+                continue
             dfs(a1, i + 1, path + [bi], used_mask | bi, depth + 1)
 
     for i in range(n):
@@ -93,22 +82,24 @@ def find_valid_k_sets_dfs(nums, k):
 
     return result
 
-def generate_parallel(minterms:list): #minterms变为basis，根据minterms生成对应的parallel
+def generate_parallel(minterms:list):
     k = len(minterms) - 1
     basis = copy.deepcopy(minterms)
-    origin,in_set ,not_in_set = basis[0], list(basis), []
-    transformation = [elem^origin for elem in basis[1:]] # 变换后的基
-    def check_bitwise_and_not_one(transformation):# 基的与 为1，说明不构成基
+    origin, in_set, not_in_set = basis[0], list(basis), []
+    transformation = [elem ^ origin for elem in basis[1:]]
+    def check_bitwise_and_not_one(transformation):
         for a, b in combinations(transformation, 2):
             if (a & b):
                 return False
         return True
     if check_bitwise_and_not_one(transformation) != True: return None
-    for add_time in range(2,k+1):
-        for combo in combinations(transformation,add_time):
-            cur = sum(combo) ^ origin # 这个应该是向量求和，这个sum 还有待商榷 应该异或并且没有2=1+1出现
-            if cur in minterms:in_set.append(cur)
-            else:not_in_set.append(cur)
+    for add_time in range(2, k+1):
+        for combo in combinations(transformation, add_time):
+            cur = sum(combo) ^ origin
+            if cur in minterms:
+                in_set.append(cur)
+            else:
+                not_in_set.append(cur)
 
     ret = basis
     ret.extend(not_in_set)
@@ -122,7 +113,6 @@ sigle_gate_cost = [1,0,9,22,44,60,76,92,108]
 cnot_cost = [0,1,6,14,10,14,18,22,26]
 ancillary_cost = [0,0,0,1,1,2,2,3,3]
 
-# 示例
 num_vars = 8
 
 
@@ -136,11 +126,9 @@ with open(filename, 'w') as file:
         parallelotope = find_valid_k_sets_dfs(nums, k)
         total_number += len(parallelotope)
         for p in parallelotope:
-            # 合成p的电路，p中是起点和基向量
             qc = synthesize_hypercube(p,num_vars)
             qc = optimize_adjacent_x(qc)
             qc = optimize_until_fixed(qc)
-            # 计算电路花费
             qc_cost = get_qc_cost(qc,num_vars)
             t_num = sum([a * b for a, b in zip_longest(qc_cost, t_cost, fillvalue=0)])
             h_num = sum([a * b for a, b in zip_longest(qc_cost, h_cost, fillvalue=0)])

@@ -17,21 +17,19 @@ with open(file_name,'r') as f1:
     lines = [line.strip().split() for line in lines]
     for line in lines:
         qc_cost = [int(i) for i in line]
-        # print(qc_cost)
+
         sigle_gate_num = sum([a * b for a, b in zip_longest(qc_cost, sigle_gate_cost, fillvalue=0)])
         cnot_num = sum([a * b for a, b in zip_longest(qc_cost, cnot_cost, fillvalue=0)])
         ancillary_num = sum([a * b for a, b in zip_longest(qc_cost, ancillary_cost, fillvalue=0)])
         t_num = sum([a * b for a, b in zip_longest(qc_cost, t_cost, fillvalue=0)])
         esop_data.append([t_num,sigle_gate_num,cnot_num,ancillary_num])
-        # print(t_num,sigle_gate_num,cnot_num,ancillary_num)
 
 esop_all = [0,0,0,0]
-##############
+
 for i in range(len(esop_data)):
     esop_all[0] += esop_data[i][0]
     esop_all[1] += esop_data[i][1]
     esop_all[2] += esop_data[i][2]
     esop_all[3] += esop_data[i][3]
 
-print('T,sigle_gate,CNOT,ancillary的数量为')
-print(esop_all)
+print('T,sigle_gate,CNOT,ancillary:',esop_all)

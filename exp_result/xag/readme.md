@@ -1,10 +1,10 @@
-数据的顺序：X CNOT Toffoli ancillary
+The data are organized in the following order: **X, CNOT, Toffoli, ancillary**.
 
-data.py 负责按照上述顺序求和
+`data.py` computes the totals in the order listed above.
 
-decompose  计算分解之后的数据,对应顺序为：T，single-gate，CNOT，ancilla
+`decompose` computes the gate counts after decomposition. The output order is: **T, single-gate, CNOT, ancilla**.
 
-- n=3:所有3bit的函数，一共256个
-- n=4:所有4bit的函数，一共222个
-- n=5:1000个balanced和1000个任意的，一共2000个
-- n=6:1000个balanced和1000个任意的，一共2000个
+* **n = 3**: All 3-bit Boolean functions, **256** in total.
+* **n = 4**: All 4-bit Boolean functions, **222** in total.
+* **n = 5**: **1,000 balanced** functions and **1,000 arbitrary** functions, **2,000** in total.
+* **n = 6**: **1,000 balanced** functions and **1,000 arbitrary** functions, **2,000** in total.

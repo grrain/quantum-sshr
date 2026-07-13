@@ -19,19 +19,16 @@ with open(file_name,'r') as f2:
         line = [int(i) for i in line]
         qc_cost = line[:-1]
         ancillary_qubits = line[-1]
-        # print(qc_cost,ancillary_qubits)
+
         sigle_gate_num = sum([a * b for a, b in zip_longest(qc_cost, sigle_gate_cost, fillvalue=0)])
         cnot_num = sum([a * b for a, b in zip_longest(qc_cost, cnot_cost, fillvalue=0)])
-        t_num = qc_cost[-1] * 4 # 根据他们论文代价计算的T
+        t_num = qc_cost[-1] * 4
         xag_data.append([t_num,sigle_gate_num,cnot_num,ancillary_qubits])
 
 xag_all = [0,0,0,0]
-##############
 for i in range(len(xag_data)):
     xag_all[0] += xag_data[i][0]
     xag_all[1] += xag_data[i][1]
     xag_all[2] += xag_data[i][2]
     xag_all[3] += xag_data[i][3]
-# xag_all[-1] = 
-print('T,single-gate,CNOT,ancilla的数量为')
-print(xag_all)
+print('T,single-gate,CNOT,ancilla:',xag_all)

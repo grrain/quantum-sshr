@@ -18,21 +18,17 @@ with open(file_name,'r') as f1:
     lines = [line.strip().split() for line in lines]
     for line in lines:
         qc_cost = [int(num) for num in line[:-1]]
-        # print(qc_cost)
         sigle_gate_num = sum([a * b for a, b in zip_longest(qc_cost, sigle_gate_cost, fillvalue=0)])
         cnot_num = sum([a * b for a, b in zip_longest(qc_cost, cnot_cost, fillvalue=0)])
         ancillary_num = sum([a * b for a, b in zip_longest(qc_cost, ancillary_cost, fillvalue=0)])
         t_num = sum([a * b for a, b in zip_longest(qc_cost, t_cost, fillvalue=0)])
         greedy_data.append([t_num,sigle_gate_num,cnot_num,ancillary_num])
-        # print(t_num,sigle_gate_num,cnot_num,ancillary_num)
 
 greedy_all = [0,0,0,0]
-##############
 for i in range(len(greedy_data)):
     greedy_all[0] += greedy_data[i][0]
     greedy_all[1] += greedy_data[i][1]
     greedy_all[2] += greedy_data[i][2]
     greedy_all[3] += greedy_data[i][3]
 
-print('T,sigle_gate,CNOT,ancillary的数量为')
-print(greedy_all)
+print('T,sigle_gate,CNOT,ancillary:',greedy_all)

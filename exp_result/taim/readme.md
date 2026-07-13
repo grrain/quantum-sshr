@@ -1,8 +1,8 @@
-顺序为T门，单比特门，双比特门，CNOT门的数量，后面是所选择的集合，最后是时间。
+The output is organized in the following order: **T-gate count, single-qubit gate count, two-qubit gate count, CNOT gate count**, followed by the **selected gate set** and the **execution time**.
 
-data.py 负责计算T门，单比特门，双比特门，CNOT门的数量
+`data.py` computes the **T-gate count, single-qubit gate count, two-qubit gate count, and CNOT gate count**.
 
-- n=3:所有3bit的函数，一共256个
-- n=4:所有4bit的函数，一共222个
-- n=5:1000个balanced和1000个任意的，一共2000个
-- n=6:1000个balanced和1000个任意的，一共2000个
+* **n = 3**: All 3-bit Boolean functions, **256** in total.
+* **n = 4**: All 4-bit Boolean functions, **222** in total.
+* **n = 5**: **1,000 balanced** functions and **1,000 arbitrary** functions, **2,000** in total.
+* **n = 6**: **1,000 balanced** functions and **1,000 arbitrary** functions, **2,000** in total.

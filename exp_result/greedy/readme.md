@@ -1,6 +1,6 @@
-data.py计算结果为x,cx,2-mct,...,的结果，不进行继续分解，因为论文中没有继续分解的对比
+`data.py` computes the results in terms of **X, CX, 2-MCT, ...** without performing further decomposition, since the paper does not provide a comparison for decomposed results.
 
-- n=3:所有3bit的函数，一共256个
-- n=4:所有4bit的函数，一共222个
-- n=5:1000个balanced和1000个任意的，一共2000个
-- n=6:1000个balanced和1000个任意的，一共2000个
+* **n = 3**: All 3-bit Boolean functions, **256** in total.
+* **n = 4**: All 4-bit Boolean functions, **222** in total.
+* **n = 5**: **1,000 balanced** functions and **1,000 arbitrary** functions, **2,000** in total.
+* **n = 6**: **1,000 balanced** functions and **1,000 arbitrary** functions, **2,000** in total.
